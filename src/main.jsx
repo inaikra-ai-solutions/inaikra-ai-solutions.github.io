@@ -296,7 +296,7 @@ function Cover() {
         }}
       >
         <a className="cover-brand" href="#top" aria-label="Inaikra AI Solutions home">
-          <img className="lockup" src="/brand/logo.svg" alt="Inaikra" />
+          <img className="lockup" src="./brand/logo.svg" alt="Inaikra" />
         </a>
         <button
           type="button"
@@ -784,15 +784,11 @@ function Footer() {
           </div>
           <div className="reach">
             <p>
-              Have a project in mind? Tell Balaganesh who it’s for and what you’d like to make easier.
+              Have a project in mind? Tell us who it’s for and what you’d like to make easier.
             </p>
             <address className="contact-card">
-              <span className="contact-avatar" aria-hidden="true">
-                B
-              </span>
               <div className="contact-details">
-                <strong>Balaganesh</strong>
-                <span className="contact-role">CEO, Inaikra AI Solutions</span>
+                <strong>Contact us</strong>
                 <div className="contact-actions">
                   <a className="contact-mailto" href={"mailto:" + email}>
                     <Icon name="contact" />
@@ -815,7 +811,7 @@ function Footer() {
         </div>
         <div className="foot">
           <a href="#top" aria-label="Inaikra home">
-            <img className="lockup" src="/brand/logo.svg" alt="Inaikra" />
+            <img className="lockup" src="./brand/logo.svg" alt="Inaikra" />
           </a>
           <small>© 2026 Inaikra AI Solutions</small>
           <a className="back-top" href="#top">

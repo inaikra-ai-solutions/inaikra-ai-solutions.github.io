@@ -18,7 +18,7 @@ function Glyph({ name }) {
   </svg>;
 }
 
-const src = (view) => "/projects/" + view.image + ".jpg";
+const src = (view) => "./projects/" + view.image + ".jpg";
 
 function Viewer({ project, index, move, onDismiss }) {
   const dialog = useRef(null);
