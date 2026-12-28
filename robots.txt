@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://inaikra-ai-solutions.github.io/sitemap.xml
