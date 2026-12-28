@@ -1,5 +1,5 @@
 import React, { memo, useEffect, useRef, useState } from "react";
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import { projects } from "./projects";
 import { Lettering } from "./Lettering";
 import "./studio.css";
@@ -84,13 +84,7 @@ const previewStates = {
 
 function useReveal() {
   const ref = useRef(null);
-  const [visible, setVisible] = useState(() => {
-    if (typeof window === "undefined") return true;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return true;
-    }
-    return !("IntersectionObserver" in window);
-  });
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     if (visible) return;
@@ -98,7 +92,9 @@ function useReveal() {
     if (!node) return;
 
     const rect = node.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.95) {
+    if (rect.top < window.innerHeight * 0.95 ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+        !("IntersectionObserver" in window)) {
       setVisible(true);
       return;
     }
@@ -823,7 +819,7 @@ function Footer() {
   );
 }
 
-function App() {
+export function App() {
   useEffect(() => {
     const id = window.location.hash.slice(1);
     if (id) document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
@@ -846,4 +842,9 @@ function App() {
   );
 }
 
-createRoot(document.getElementById("root")).render(<App />);
+if (!import.meta.env.SSR) {
+  const root = document.getElementById("root");
+  root.classList.add("interactive");
+  if (root.hasChildNodes()) hydrateRoot(root, <App />);
+  else createRoot(root).render(<App />);
+}

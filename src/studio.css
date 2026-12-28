@@ -583,14 +583,14 @@ footer {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .reveal {
+  .interactive .reveal {
     opacity: 0;
     transform: translateY(16px);
     transition:
       opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
       transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
   }
-  .reveal.is-visible {
+  .interactive .reveal.is-visible {
     opacity: 1;
     transform: none;
   }
